@@ -22,10 +22,10 @@ describe("validación de los datos estáticos", () => {
     expect(libraryData.categories.every((category) => category.description.trim().length > 0)).toBe(true);
   });
 
-  it("conserva los 88 prompts y sus identificadores únicos", () => {
-    expect(libraryData.prompts).toHaveLength(88);
-    expect(new Set(libraryData.prompts.map((prompt) => prompt.id)).size).toBe(88);
-    expect(new Set(libraryData.prompts.map((prompt) => prompt.slug)).size).toBe(88);
+  it("conserva los 95 prompts y sus identificadores únicos", () => {
+    expect(libraryData.prompts).toHaveLength(95);
+    expect(new Set(libraryData.prompts.map((prompt) => prompt.id)).size).toBe(95);
+    expect(new Set(libraryData.prompts.map((prompt) => prompt.slug)).size).toBe(95);
     expect(libraryData.prompts.every((prompt) => prompt.category.length > 0)).toBe(true);
   });
 

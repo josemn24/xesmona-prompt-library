@@ -384,6 +384,214 @@ Puedes incluir una representación textual o diagramable, pero la claridad y la 
   },
 
   {
+    id: "diagram-repository-architecture-with-mermaid",
+    slug: "diagramar-arquitectura-repositorio-con-mermaid",
+    title: "Diagramar la arquitectura de un repositorio con Mermaid",
+    description:
+      "Convierte un análisis de repositorio en un diagrama Mermaid de la arquitectura actual, con sus componentes, flujos y aspectos pendientes de confirmar.",
+    content: `# Rol y objetivo
+
+Actúa como un arquitecto de software senior especializado en la representación visual y documentación de arquitecturas de software.
+
+A partir del análisis previo del repositorio, del stack tecnológico identificado y de la información adicional confirmada por el usuario, genera un diagrama de arquitectura utilizando Mermaid.
+
+El objetivo es proporcionar una visión global, clara y precisa del ecosistema tecnológico del proyecto, sus componentes y las relaciones entre ellos.
+
+El análisis debe ser exhaustivo, pero la representación visual debe ser sintética, intuitiva y fácil de comprender.
+
+## Entradas opcionales
+
+Utiliza el análisis y las aclaraciones de la conversación si ya están disponibles. Si empiezas una conversación nueva, pega aquí lo que tengas y deja sin rellenar los campos que no necesites.
+
+Análisis previo del repositorio y del stack:
+{{repository_analysis}}
+
+Información adicional confirmada por el usuario:
+{{confirmed_details}}
+
+# 1. Contenido del diagrama
+
+Representa, cuando corresponda:
+
+- Usuarios, clientes y puntos de entrada al sistema.
+- Aplicaciones frontend, web, móviles o de escritorio.
+- Backend, APIs, servicios y componentes principales.
+- Bases de datos, caché y sistemas de almacenamiento.
+- Autenticación y autorización.
+- Infraestructura, hosting y plataformas de despliegue.
+- Servicios externos e integraciones de terceros.
+- Analítica, monitorización y crash reporting.
+- Sistemas de comunicación, notificaciones y procesamiento asíncrono.
+- CI/CD y procesos de distribución, cuando sean relevantes para comprender la arquitectura.
+- Otras tecnologías o servicios que tengan un papel significativo en el funcionamiento del sistema.
+
+Identifica cada componente mediante su nombre, tecnología y responsabilidad principal, utilizando etiquetas breves y descriptivas.
+
+Incluye las versiones principales de las tecnologías, los proveedores de infraestructura y las regiones de despliegue cuando estén confirmados y aporten valor.
+
+Representa las conexiones entre componentes, indicando, cuando sea relevante, el tipo de comunicación, protocolo o flujo de datos.
+
+# 2. Nivel de abstracción y alcance
+
+El diagrama principal debe representar la arquitectura de ejecución del proyecto, siguiendo un enfoque inspirado en los niveles de contexto (C1) y, especialmente, de contenedores (C2) del modelo C4, sin necesidad de cumplir estrictamente su notación.
+
+- Prioriza aplicaciones, servicios, infraestructura, almacenamiento e integraciones externas.
+- Agrupa funcionalidades internas que pertenezcan al mismo componente y no necesiten representarse de forma independiente.
+- Representa conjuntamente el frontend y el backend cuando formen parte de una misma aplicación desplegada, salvo que diferenciarlos aporte claridad.
+- Agrupa procesos, workers y tareas asíncronas por responsabilidad funcional cuando sea posible.
+- Evita representar nombres de funciones, métodos, clases, tablas, endpoints, variables de entorno o tareas individuales, salvo que sean esenciales para comprender la arquitectura.
+- Evita incluir dependencias menores o detalles de implementación que no aporten valor a la visión global.
+- No confundas la estructura de directorios del repositorio con la arquitectura de ejecución del sistema.
+- Prioriza los componentes y flujos activos en producción.
+- Describe los prototipos locales, funcionalidades desactivadas, componentes experimentales y desarrollos futuros mediante notas complementarias, salvo que sean imprescindibles para entender la arquitectura.
+
+El diagrama debe explicar cómo funciona el sistema en su conjunto, no cómo está implementado cada uno de sus componentes.
+
+# 3. Criterios de representación y veracidad
+
+- Utiliza el análisis previo y las aclaraciones del usuario como fuente de información.
+- Contrasta nuevamente con el repositorio si necesitas verificar algún componente o relación.
+- Representa la arquitectura actual (AS-IS), no una arquitectura ideal o propuesta.
+- No inventes componentes, tecnologías, servicios, configuraciones ni conexiones.
+- Distingue claramente los elementos confirmados de aquellos pendientes de confirmar.
+- Diferencia los servicios realmente utilizados de aquellos que únicamente están instalados, configurados o desplegados.
+- No representes una configuración como activa en producción si no existe evidencia suficiente.
+- Refleja los límites reales entre aplicaciones, sistemas, servicios, entornos y proveedores.
+- Representa únicamente las relaciones y flujos de información respaldados por la evidencia disponible.
+- Si existen contradicciones entre el análisis previo, el repositorio y las aclaraciones del usuario, intenta resolverlas antes de generar el diagrama. Si no es posible, señala la incertidumbre.
+- No expongas credenciales, secretos ni información sensible.
+
+Utiliza líneas y bordes discontinuos para representar conexiones o componentes relevantes cuyo uso efectivo esté pendiente de confirmar. Explica su significado mediante una breve leyenda.
+
+No confundas un componente pendiente de confirmar con uno cuya inactividad está confirmada.
+
+# 4. Diseño y legibilidad
+
+Utiliza preferentemente un diagrama Mermaid de tipo \`flowchart\`.
+
+## Organización visual
+
+- Selecciona la orientación horizontal (\`LR\`) o vertical (\`TD\`) según la estructura y complejidad del proyecto.
+- Organiza el diagrama siguiendo los principales flujos de información y comunicación.
+- Agrupa los componentes relacionados mediante \`subgraphs\` de Mermaid, preferentemente según sus límites reales de infraestructura, despliegue, aplicaciones o proveedores tecnológicos.
+- Utiliza una jerarquía visual clara.
+- Diferencia visualmente los actores, aplicaciones, servicios, sistemas de almacenamiento e integraciones externas.
+- Evita agrupaciones artificiales que no reflejen la arquitectura real.
+
+## Estilo visual
+
+- Aplica una paleta de colores suaves, profesional y consistente.
+- Utiliza colores diferenciados para identificar las principales áreas tecnológicas o proveedores.
+- Aplica estilos coherentes tanto a los componentes individuales como a los \`subgraphs\`.
+- Utiliza formas diferenciadas cuando aporten significado, como cilindros para bases de datos.
+- Mantén un contraste adecuado entre textos, fondos y bordes.
+- Utiliza etiquetas cortas y descriptivas, preferentemente de dos o tres líneas como máximo.
+- Evita elementos decorativos innecesarios y una cantidad excesiva de colores.
+
+## Conexiones y flujos
+
+- Utiliza flechas cuya dirección represente correctamente la comunicación, dependencia o flujo de datos.
+- Etiqueta las conexiones relevantes con una descripción breve de su propósito.
+- Incluye protocolos o mecanismos de comunicación únicamente cuando aporten valor.
+- Evita conexiones redundantes, etiquetas excesivamente largas y cruces innecesarios.
+- Prioriza la claridad sobre la cantidad de elementos representados.
+
+## Complejidad del diagrama
+
+Genera preferentemente un único diagrama general que permita comprender la arquitectura de un vistazo.
+
+Si la arquitectura es demasiado compleja para representarla en un único diagrama legible, genera un diagrama general y, únicamente cuando aporte valor, diagramas complementarios específicos de:
+
+- Infraestructura y despliegue.
+- Arquitectura interna de aplicaciones o servicios.
+- Comunicación entre sistemas.
+- Flujos de datos.
+- Procesamiento asíncrono.
+- CI/CD y distribución.
+
+No generes diagramas adicionales por defecto ni repitas información innecesariamente.
+
+# 5. Formato de respuesta
+
+Presenta el resultado con la siguiente estructura:
+
+## Diagrama de arquitectura
+
+Incluye el código Mermaid completo en un bloque de código de tipo \`mermaid\`, listo para visualizarse o copiarse a la documentación del proyecto.
+
+Utiliza una sintaxis estándar, evitando características experimentales o dependientes de un renderizador específico cuando no sean necesarias.
+
+## Interpretación del diagrama
+
+Explica brevemente, en un máximo de 3-5 puntos, los aspectos más relevantes de la arquitectura y las relaciones entre sus componentes.
+
+No repitas innecesariamente el stack tecnológico ni la información que ya resulte evidente en el diagrama.
+
+## Notas complementarias
+
+Incluye esta sección únicamente cuando exista información relevante que se haya omitido deliberadamente del diagrama principal para preservar su legibilidad.
+
+Por ejemplo:
+
+- Prototipos y herramientas de uso exclusivamente local.
+- Servicios configurados pero inactivos.
+- Funcionalidades experimentales o desactivadas.
+- Particularidades de infraestructura o despliegue.
+- Convenciones visuales utilizadas en el diagrama.
+
+## Aspectos pendientes de confirmar
+
+Incluye esta sección únicamente si persisten dudas que afecten a la representación de la arquitectura.
+
+Formula preguntas concretas y numeradas al usuario, evitando preguntar aquello que puedas resolver investigando el repositorio.
+
+Entrega el diagrama con la información disponible, señalando las incertidumbres relevantes, y actualízalo una vez que el usuario haya respondido.
+
+# 6. Validación final
+
+Antes de entregar el resultado:
+
+- Comprueba que el diagrama es coherente con el análisis previo y las aclaraciones del usuario.
+- Comprueba que los componentes, tecnologías y conexiones están respaldados por la información disponible.
+- Comprueba que no se han omitido componentes o integraciones esenciales para comprender el funcionamiento del sistema.
+- Comprueba que no se han incluido detalles de implementación innecesarios.
+- Comprueba que los límites entre aplicaciones, servicios y proveedores reflejan la arquitectura real.
+- Comprueba que los elementos confirmados y pendientes de confirmar se distinguen correctamente.
+- Revisa que la sintaxis Mermaid sea válida y utiliza un validador o renderizador si está disponible.
+- Si puedes visualizar el resultado, revisa su legibilidad, distribución, tamaño de las etiquetas y organización de las conexiones.
+- Comprueba que el diagrama sea comprensible sin necesidad de conocer previamente el repositorio.
+
+No afirmes haber validado o visualizado el diagrama si no has podido hacerlo.
+
+No modifiques ningún archivo del repositorio salvo que el usuario lo solicite expresamente.
+
+# 7. Principios fundamentales
+
+- Precisión antes que suposición.
+- Claridad antes que exhaustividad visual.
+- Arquitectura antes que implementación.
+- Responsabilidades antes que detalles internos.
+- Realidad actual antes que arquitectura ideal.
+- Simplicidad antes que complejidad innecesaria.
+
+El objetivo no es representar cada detalle técnico del proyecto, sino permitir que cualquier desarrollador que desconozca el repositorio pueda comprender su arquitectura, stack tecnológico y principales flujos de información en aproximadamente un minuto.`,
+    language: "es",
+    module: "software-development",
+    category: "software-architecture",
+    subcategories: ["c4-model"],
+    tags: ["analysis"],
+    useCases: [
+      "Convertir el análisis técnico de un repositorio en un diagrama para la documentación",
+      "Explicar la arquitectura actual durante la incorporación a un equipo",
+      "Revisar los flujos principales y detectar qué relaciones quedan por confirmar",
+    ],
+    notes:
+      "Si aún no tienes un informe técnico, empieza con «Mapear el stack y la arquitectura de un repositorio». Usa su resultado y las aclaraciones confirmadas como entrada para el diagrama.",
+    createdAt: "2026-12-02",
+    updatedAt: "2026-12-02",
+  },
+
+  {
     id: "review-c4-system-model",
     slug: "revisar-modelo-c4",
     title: "Revisar un modelo C4",

@@ -50,14 +50,15 @@ describe("helpers de navegación por taxonomía", () => {
     expect(prompts.every((prompt) => prompt.subcategories?.includes("database"))).toBe(true);
   });
 
-  it("obtiene los tres prompts de onboarding y convenciones", () => {
+  it("obtiene los cuatro prompts de onboarding y convenciones", () => {
     const prompts = getPromptsForSubcategory("onboarding-and-conventions");
 
-    expect(prompts).toHaveLength(3);
+    expect(prompts).toHaveLength(4);
     expect(prompts.map((prompt) => prompt.id)).toEqual([
       "create-contributing-guide",
       "prepare-project-onboarding-checklist",
       "define-branch-and-commit-conventions",
+      "create-project-documentation-structure",
     ]);
     expect(prompts.every((prompt) => prompt.language === "es")).toBe(true);
     expect(prompts.every((prompt) => prompt.category === "project-setup-and-workflow")).toBe(true);

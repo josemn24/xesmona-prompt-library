@@ -10,9 +10,11 @@ import { dataAndSupabasePrompts } from "./data-and-supabase";
 import { nextjsPrompts } from "./nextjs";
 import { testingAndMaintenancePrompts } from "./testing-and-maintenance";
 import { projectDiscoveryPrompts } from "./project-discovery";
+import { projectSetupPrompts } from "./project-setup";
 
 const promptGroups: Prompt[][] = [
   projectDiscoveryPrompts,
+  projectSetupPrompts,
   architectureQualityPrompts,
   architectureStructurePrompts,
   architectureDecisionPrompts,
@@ -31,6 +33,7 @@ const promptsById = new Map<string, Prompt>(
 
 const promptOrder = [
   "analyze-project-repository",
+  "map-repository-stack-and-architecture",
   "review-pull-request",
   "define-code-review-process",
   "create-project-code-review-checklist",
@@ -46,6 +49,7 @@ const promptOrder = [
   "generate-architectural-alternatives",
   "evaluate-economic-impact-of-architectural-decision",
   "build-c4-system-model",
+  "diagram-repository-architecture-with-mermaid",
   "review-c4-system-model",
   "recommend-software-architecture",
   "generate-unit-tests",
@@ -78,15 +82,20 @@ const promptOrder = [
   "create-contributing-guide",
   "prepare-project-onboarding-checklist",
   "define-branch-and-commit-conventions",
+  "create-project-documentation-structure",
   "evaluate-rendering-strategies",
   "classify-frontend-state",
   "debug-frontend-issue",
+  "analyze-information-hierarchy",
+  "analyze-cognitive-load",
+  "review-recognition-over-recall",
   "review-docker-configuration",
   "configure-supabase-migration-workflow",
   "design-supabase-schema-rls",
   "plan-database-migration",
   "write-integration-tests",
   "document-module",
+  "diagram-repository-tech-stack-with-mermaid",
   "evaluate-architecture-evolvability",
   "define-architecture-fitness-functions",
   "critical-architecture-review",

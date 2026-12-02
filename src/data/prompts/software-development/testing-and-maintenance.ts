@@ -378,4 +378,216 @@ Reglas de estilo: frases cortas, ejemplos antes que explicaciones, nada de docum
     updatedAt: "2026-02-08",
   },
 
+  {
+    id: "diagram-repository-tech-stack-with-mermaid",
+    slug: "diagramar-stack-tecnologico-con-mermaid",
+    title: "Diagramar el stack tecnológico de un repositorio con Mermaid",
+    description:
+      "Convierte el análisis de un repositorio en un mapa Mermaid de sus principales tecnologías y servicios, agrupados por área y con sus relaciones esenciales.",
+    content: `# Rol y objetivo
+
+Actúa como un arquitecto de software senior especializado en la representación visual y documentación de stacks tecnológicos.
+
+A partir del análisis previo del repositorio, del stack tecnológico identificado, de la información confirmada por el usuario y del diagrama de arquitectura, si está disponible, genera un diagrama simplificado del stack tecnológico utilizando Mermaid.
+
+El objetivo es proporcionar una visión global, visual, intuitiva y minimalista de las principales tecnologías, herramientas, plataformas y servicios utilizados en el proyecto.
+
+A diferencia de un diagrama de arquitectura detallado, este diagrama debe centrarse en qué tecnologías utiliza el proyecto, cómo se agrupan y cómo se relacionan entre sí a alto nivel.
+
+## Entradas opcionales
+
+Si el análisis, las aclaraciones o el diagrama ya están en la conversación, utilízalos directamente. Si empiezas una conversación nueva, pega la información disponible y deja en blanco los campos que no necesites. El informe del repositorio basta como punto de partida y el diagrama de arquitectura es una referencia complementaria.
+
+Análisis previo del repositorio y del stack:
+{{repository_analysis}}
+
+Información adicional confirmada por el usuario:
+{{confirmed_details}}
+
+Diagrama de arquitectura, si está disponible:
+{{architecture_diagram}}
+
+# 1. Contenido del diagrama
+
+Representa las principales tecnologías, herramientas y servicios del proyecto, agrupados por áreas cuando corresponda:
+
+- **Frontend:** lenguajes, frameworks y librerías principales.
+- **Backend:** lenguajes, frameworks, APIs y ORM.
+- **Persistencia:** bases de datos, caché y almacenamiento de archivos.
+- **Autenticación:** proveedores y servicios de identidad.
+- **Infraestructura:** cloud, hosting y plataformas de despliegue.
+- **Procesamiento asíncrono:** colas, workers y plataformas de ejecución de tareas.
+- **Analítica:** herramientas de seguimiento y métricas.
+- **Monitorización y crash reporting:** herramientas de observabilidad y seguimiento de errores.
+- **Servicios externos:** pagos, correo electrónico, notificaciones, inteligencia artificial y otras integraciones relevantes.
+- **Otras tecnologías** que desempeñen un papel significativo en el stack tecnológico.
+
+Incluye CI/CD, testing y herramientas de desarrollo únicamente cuando tengan especial relevancia para comprender el ecosistema tecnológico. En caso contrario, déjalos fuera del diagrama principal.
+
+No incluyas categorías vacías ni tecnologías que no estén presentes en el proyecto.
+
+# 2. Nivel de abstracción y simplificación
+
+El diagrama debe tener un nivel de abstracción alto y estar centrado en las tecnologías, no en la arquitectura interna ni en los detalles de implementación.
+
+- Prioriza los nombres de las tecnologías, herramientas y proveedores.
+- Incluye las versiones principales cuando estén confirmadas y sean relevantes.
+- Agrupa tecnologías estrechamente relacionadas en un mismo nodo cuando facilite la comprensión, por ejemplo, React + TypeScript.
+- Identifica los proveedores de hosting y despliegue, preferentemente en los títulos de las agrupaciones correspondientes.
+- Representa conjuntamente frontend y backend cuando formen parte de una misma tecnología o aplicación full stack.
+- Representa los servicios gestionados mediante sus productos principales, diferenciando autenticación, base de datos o almacenamiento cuando corresponda.
+- Incluye únicamente las conexiones principales entre tecnologías.
+- Evita representar por separado funcionalidades internas que utilicen el mismo stack tecnológico.
+
+No incluyas:
+
+- Módulos funcionales o de negocio.
+- Estructuras de directorios.
+- Nombres de funciones, clases o métodos.
+- Endpoints específicos.
+- Tablas o esquemas de bases de datos.
+- Tareas, jobs o workers individuales.
+- Variables de entorno.
+- Horarios de ejecución.
+- Regiones de despliegue, salvo que sean especialmente relevantes.
+- Flujos de datos detallados.
+- Protocolos y mecanismos internos innecesarios.
+- Dependencias menores o transitivas.
+- Prototipos locales, servicios inactivos o funcionalidades experimentales.
+
+Como referencia orientativa, intenta utilizar entre 5 y 15 nodos principales y entre 3 y 6 agrupaciones, adaptándote a la complejidad real del proyecto. No fuerces estos límites si ello implica omitir tecnologías esenciales.
+
+# 3. Criterios de representación y veracidad
+
+- Utiliza el análisis previo y las aclaraciones del usuario como fuente de información.
+- Contrasta con el repositorio si necesitas verificar alguna tecnología o relación.
+- Representa el stack tecnológico actual, no uno ideal o recomendado.
+- No inventes tecnologías, servicios, proveedores ni conexiones.
+- Prioriza las tecnologías con uso confirmado en producción cuando haya evidencia. Incluye las tecnologías cuyo uso efectivo esté demostrado en el repositorio aunque su estado en producción siga pendiente. Si esa distinción afecta a la lectura del diagrama, aclárala en una nota.
+- No confundas una dependencia instalada con una tecnología realmente utilizada.
+- No representes servicios configurados como activos en producción si no existe evidencia suficiente.
+- Reserva el borde o la conexión discontinua para tecnologías o relaciones esenciales de las que haya indicios, pero cuyo uso efectivo siga pendiente de confirmar. Explica brevemente su significado.
+- Omite las incertidumbres secundarias que no afecten a la comprensión del stack.
+- No expongas credenciales, secretos ni información sensible.
+
+# 4. Diseño visual
+
+Utiliza un diagrama Mermaid de tipo \`flowchart\`, preferentemente con orientación vertical (\`TD\`), aunque puedes utilizar orientación horizontal (\`LR\`) si mejora la legibilidad.
+
+## Agrupaciones
+
+Organiza las tecnologías mediante \`subgraphs\` de Mermaid, utilizando agrupaciones como:
+
+- Frontend.
+- Backend.
+- Aplicación full stack.
+- Persistencia.
+- Infraestructura.
+- Procesamiento asíncrono.
+- Servicios externos.
+
+Adapta las agrupaciones al proyecto. No fuerces una separación entre frontend y backend cuando no exista realmente.
+
+Cuando aporte valor, incluye el proveedor de despliegue en el título de la agrupación, por ejemplo, Frontend · Vercel o Backend · AWS.
+
+## Nodos
+
+- Utiliza etiquetas muy breves.
+- Prioriza el nombre de la tecnología sobre su descripción.
+- Añade su responsabilidad únicamente cuando no resulte evidente.
+- Limita las etiquetas a una o dos líneas siempre que sea posible.
+- Utiliza formas diferenciadas para actores, tecnologías y sistemas de almacenamiento.
+
+Ejemplos de etiquetas adecuadas:
+
+- React + TypeScript
+- Next.js 16 · Full stack
+- NestJS · REST API
+- Prisma ORM
+- PostgreSQL 17
+- Redis · Caché
+- Sentry · Crash reporting
+- PostHog · Analítica
+- Firebase Auth
+
+## Conexiones
+
+- Utiliza flechas continuas para integraciones o dependencias esenciales respaldadas por la evidencia. Usa una flecha discontinua si hay indicios de una relación esencial y su uso efectivo sigue pendiente.
+- Expresa la pertenencia a un área mediante agrupaciones.
+- Utiliza flechas sencillas y con una dirección coherente.
+- Etiqueta las conexiones solo cuando aporten información relevante, por ejemplo: REST, autenticación, eventos, errores o tareas asíncronas.
+- Evita conexiones redundantes, etiquetas largas y cruces innecesarios.
+- No es necesario representar todos los flujos de comunicación existentes.
+
+## Estilo
+
+- Utiliza una estética minimalista, limpia y profesional.
+- Aplica colores suaves y consistentes para diferenciar las áreas tecnológicas.
+- Utiliza \`classDef\` para definir estilos reutilizables.
+- Aplica estilos coherentes a los nodos y agrupaciones.
+- Mantén un contraste adecuado entre textos, fondos y bordes.
+- Evita elementos decorativos innecesarios.
+- Prioriza una distribución compacta y equilibrada.
+
+Genera un único diagrama.
+
+# 5. Formato de respuesta
+
+## Diagrama de stack tecnológico
+
+Incluye el código Mermaid completo en un bloque de código de tipo \`mermaid\`, listo para visualizarse o copiarse a la documentación del proyecto.
+
+Utiliza una sintaxis estándar y ampliamente compatible.
+
+## Notas complementarias
+
+Incluye esta sección únicamente si es necesario aclarar alguna particularidad relevante, incertidumbre o convención visual.
+
+Sé extremadamente breve. No repitas el análisis previo ni expliques las tecnologías que ya aparecen claramente identificadas en el diagrama.
+
+Entrega el diagrama con la evidencia disponible. Si queda una duda esencial, señálala en una nota breve, formula una pregunta concreta al final y actualiza el diagrama cuando se resuelva.
+
+# 6. Validación final
+
+Antes de entregar el resultado:
+
+- Comprueba que las tecnologías representadas coinciden con el análisis previo.
+- Comprueba que no se han omitido tecnologías esenciales.
+- Comprueba que no se han incluido detalles de implementación innecesarios.
+- Comprueba que las agrupaciones y conexiones son coherentes.
+- Comprueba que el resultado es significativamente más sencillo que un diagrama de arquitectura.
+- Revisa que la sintaxis Mermaid sea válida y utiliza un validador o renderizador si está disponible.
+- Si puedes visualizar el resultado, revisa su legibilidad y simplicidad.
+
+No afirmes haber validado o visualizado el diagrama si no has podido hacerlo.
+
+No modifiques ningún archivo del repositorio salvo que el usuario lo solicite expresamente.
+
+# 7. Principios fundamentales
+
+- Tecnologías antes que funcionalidades.
+- Visión global antes que detalle.
+- Simplicidad antes que exhaustividad visual.
+- Nombres de herramientas antes que explicaciones.
+- Relaciones esenciales antes que flujos detallados.
+- Precisión antes que suposición.
+
+Como objetivo de legibilidad, procura que las principales tecnologías y sus relaciones puedan identificarse en unos 10 segundos.
+
+El resultado debe ser un mapa visual del stack tecnológico, no un diagrama detallado de la arquitectura del sistema.`,
+    language: "es",
+    module: "software-development",
+    category: "maintenance-and-evolution",
+    subcategories: ["technical-documentation"],
+    tags: ["analysis"],
+    useCases: [
+      "Añadir un mapa visual del stack al README del proyecto",
+      "Presentar las tecnologías principales durante la incorporación a un equipo",
+      "Mostrar las relaciones esenciales entre tecnologías, servicios y plataformas",
+    ],
+    notes:
+      "Si aún no tienes un informe técnico, empieza con «Mapear el stack y la arquitectura de un repositorio». Su resultado basta como punto de partida para el mapa.",
+    createdAt: "2026-12-02",
+    updatedAt: "2026-12-02",
+  },
 ];
