@@ -223,5 +223,246 @@ Regla de oro: cada paso debe reducir el espacio de búsqueda. Nada de "prueba a 
     updatedAt: "2026-02-14",
   },
 
-];
+  {
+    id: "analyze-information-hierarchy",
+    slug: "analizar-jerarquia-informacion-interfaz",
+    title: "Analizar la jerarquía de información de una interfaz",
+    description:
+      "Compara la jerarquía de información ideal con la actual, detectando prioridades confusas, competencia visual y oportunidades de divulgación progresiva.",
+    content: `Actúa como especialista senior en UX, arquitectura de información y frontend.
 
+Analiza la siguiente pantalla o flujo para entender si su jerarquía de información ayuda al usuario a completar su objetivo principal.
+
+Pantalla o flujo a analizar:
+{{interface}}
+
+Objetivo principal del usuario:
+{{userGoal}}
+
+Usuarios, contexto y estado de la interfaz:
+{{context}}
+
+Implementación actual, captura, código o descripción visual:
+{{currentInterface}}
+
+Restricciones conocidas (producto, contenido, responsive, accesibilidad o tecnología):
+{{constraints}}
+
+Antes de evaluar:
+
+1. Separa hechos observables, inferencias y preguntas abiertas.
+2. Identifica la tarea principal, las tareas secundarias y el estado en el que se encuentra el usuario.
+3. Haz un inventario de contenido, acciones, navegación, estados, mensajes, indicadores y elementos decorativos.
+4. Si falta información sobre el viewport, el dispositivo, el rol del usuario o el flujo anterior, indícalo como supuesto.
+
+Determina:
+
+- qué debería observarse primero y por qué;
+- qué debería observarse después;
+- qué información es secundaria;
+- qué información podría ocultarse hasta ser necesaria;
+- qué acciones y estados necesitan más o menos prominencia;
+- qué elementos compiten visualmente por atención sin merecer la misma importancia;
+- si la agrupación, el orden, los encabezados, las etiquetas, el espacio y el contraste comunican correctamente las prioridades.
+
+Compara la jerarquía ideal con la estructura actual. No confundas importancia con tamaño o contraste: considera también posición, contexto, agrupación, secuencia, proximidad y coste de encontrar la información.
+
+Presenta el resultado en este orden:
+
+1. Objetivo principal y jerarquía ideal.
+2. Recorrido de atención recomendado: primero, después, secundario y bajo demanda.
+3. Inventario de la jerarquía actual.
+4. Tabla de diferencias con estas columnas: elemento, importancia ideal, prominencia actual, problema, impacto y evidencia.
+5. Elementos que compiten por atención o que reciben una prominencia injustificada.
+6. Oportunidades de divulgación progresiva.
+7. Recomendaciones priorizadas, separando cambios de alto impacto y cambios menores.
+
+Para cada recomendación explica qué prioridad corrige, qué cambiaría y qué funcionalidad conserva o afecta.
+
+Reglas:
+
+- No propongas un rediseño completo si un cambio localizado resuelve el problema.
+- No declares que algo tiene mala jerarquía solo porque ocupa mucho espacio: relaciona el juicio con el objetivo del usuario.
+- No ocultes información crítica, estados de error, consecuencias de una acción ni requisitos necesarios para decidir.
+- No inventes la intención del usuario cuando no esté descrita; marca la conclusión como provisional.
+- Distingue problemas de jerarquía de problemas de contenido, interacción, accesibilidad o rendimiento.
+- Prioriza con evidencia visible y señala el nivel de confianza de las conclusiones.`,
+    language: "es",
+    module: "software-development",
+    category: "frontend-and-experience",
+    subcategories: ["interface-usability-review"],
+    tags: ["analysis", "checklist", "template"],
+    useCases: [
+      "Revisar la prioridad visual de una pantalla antes de implementarla",
+      "Detectar contenido y acciones que compiten por atención",
+      "Decidir qué información puede pasar a una divulgación progresiva",
+    ],
+    notes:
+      "Incluye una captura, una descripción de la interfaz o el código relevante junto con el objetivo principal del usuario; sin ese contexto, la jerarquía solo puede evaluarse de forma provisional.",
+    createdAt: "2026-08-15",
+    updatedAt: "2026-08-15",
+  },
+
+  {
+    id: "analyze-cognitive-load",
+    slug: "analizar-carga-cognitiva-interfaz",
+    title: "Analizar la carga cognitiva innecesaria de una interfaz",
+    description:
+      "Detecta decisiones, recuerdos, cambios de contexto, inconsistencias y dependencias que hacen más difícil usar una interfaz sin eliminar funcionalidad importante.",
+    content: `Actúa como especialista senior en UX, interacción y frontend.
+
+Analiza esta interfaz o flujo buscando fuentes de carga cognitiva innecesaria. Distingue el esfuerzo inevitable de la tarea del esfuerzo introducido por la interfaz.
+
+Pantalla o flujo a analizar:
+{{interface}}
+
+Objetivo del usuario y tarea que intenta completar:
+{{userGoal}}
+
+Usuarios, frecuencia de uso y contexto:
+{{context}}
+
+Implementación actual, captura, código o descripción visual:
+{{currentInterface}}
+
+Restricciones conocidas y funcionalidad que no puede eliminarse:
+{{constraints}}
+
+Examina de forma explícita:
+
+- cantidad de decisiones y cómo se presentan;
+- información que el usuario debe recordar entre pasos o pantallas;
+- cambios de contexto, interrupciones y navegación innecesaria;
+- terminología ambigua, técnica o inconsistente;
+- densidad de información y dificultad para distinguir señales relevantes;
+- acciones simultáneas, opciones redundantes y controles que compiten;
+- inconsistencias de comportamiento, nomenclatura, formato o ubicación;
+- dependencias entre pasos, requisitos ocultos y orden obligatorio;
+- necesidad de interpretar estados, errores, progreso o consecuencias.
+
+Antes de recomendar cambios:
+
+1. Separa hechos observables, inferencias y supuestos.
+2. Describe el camino que debe seguir el usuario y los puntos donde debe decidir, recordar, interpretar o cambiar de contexto.
+3. Distingue carga intrínseca de la tarea, carga útil para comprenderla y carga innecesaria causada por el diseño.
+4. Ten en cuenta si la interfaz la usan personas nuevas, expertas o ambas.
+
+Para cada problema explica:
+
+- qué debe pensar, recordar, comparar o interpretar el usuario;
+- en qué momento aparece;
+- por qué supone esfuerzo o riesgo de error;
+- qué parte de la interfaz lo provoca;
+- cómo podría reducirse sin eliminar funcionalidad importante;
+- qué coste o trade-off introduce la solución.
+
+Presenta el resultado en este orden:
+
+1. Resumen del flujo y de su complejidad principal.
+2. Mapa de decisiones, recuerdos y cambios de contexto.
+3. Tabla de problemas con estas columnas: problema, operación mental exigida, evidencia, impacto, severidad y confianza.
+4. Recomendaciones para reducir cada problema, manteniendo la funcionalidad necesaria.
+5. Inconsistencias y dependencias que conviene resolver de forma sistémica.
+6. Plan priorizado de mejoras: inmediato, siguiente iteración y opcional.
+
+Reglas:
+
+- No trates la cantidad de elementos por sí sola como prueba de sobrecarga.
+- No recomiendes eliminar opciones importantes solo para simplificar la pantalla.
+- No sustituyas el análisis por consejos genéricos como «hacerlo más intuitivo».
+- Distingue un problema de carga cognitiva de uno de accesibilidad, contenido, rendimiento o arquitectura.
+- Si una recomendación beneficia a principiantes pero perjudica a usuarios expertos, explica cómo equilibrarlo.
+- No inventes pasos, reglas de negocio ni limitaciones que no aparezcan en el contexto.`,
+    language: "es",
+    module: "software-development",
+    category: "frontend-and-experience",
+    subcategories: ["interface-usability-review"],
+    tags: ["analysis", "checklist", "template"],
+    useCases: [
+      "Auditar un flujo complejo antes de rediseñarlo",
+      "Detectar decisiones y recuerdos innecesarios en una interfaz",
+      "Priorizar mejoras de usabilidad sin reducir capacidades del producto",
+    ],
+    notes:
+      "Describe el flujo completo si la carga aparece entre varias pantallas; una captura aislada puede ocultar dependencias y cambios de contexto importantes.",
+    createdAt: "2026-08-15",
+    updatedAt: "2026-08-15",
+  },
+
+  {
+    id: "review-recognition-over-recall",
+    slug: "revisar-reconocimiento-frente-recuerdo",
+    title: "Revisar una interfaz según reconocimiento frente a recuerdo",
+    description:
+      "Localiza momentos en los que el usuario debe recordar información, comandos, formatos o estados, y propone convertir esa memoria en reconocimiento visible.",
+    content: `Actúa como especialista senior en UX, interacción y frontend. Revisa esta interfaz aplicando el principio «reconocimiento frente a recuerdo».
+
+Pantalla o flujo a analizar:
+{{interface}}
+
+Objetivo del usuario:
+{{userGoal}}
+
+Pantallas, pasos o información previa relevante:
+{{previousContext}}
+
+Usuarios, contexto y frecuencia de uso:
+{{context}}
+
+Implementación actual, captura, código o descripción visual:
+{{currentInterface}}
+
+Restricciones conocidas (seguridad, privacidad, espacio, responsive o tecnología):
+{{constraints}}
+
+Busca situaciones donde el usuario tenga que recordar:
+
+- información de una pantalla o paso anterior;
+- comandos, atajos o sintaxis;
+- formatos, unidades o reglas de validación;
+- identificadores, nombres o valores;
+- estados, filtros, selecciones o cambios pendientes;
+- opciones disponibles, consecuencias o criterios para elegir.
+
+Para cada hallazgo determina:
+
+1. Qué debe recordar el usuario.
+2. De dónde procede esa información y cuánto tiempo debe mantenerla en memoria.
+3. En qué momento la necesita y qué error o fricción puede producir olvidarla.
+4. Qué evidencia muestra que la interfaz actual depende del recuerdo.
+5. Cómo convertir esa memoria en reconocimiento mediante contexto visible, sugerencias, historial, defaults, selección, autocompletado, ejemplos, previsualización, estados persistentes o validación cercana al campo.
+6. Qué trade-offs introduce la propuesta, incluyendo densidad, privacidad, seguridad y usuarios expertos.
+
+Presenta el resultado en este orden:
+
+1. Mapa de tareas y recuerdos exigidos.
+2. Tabla de hallazgos con estas columnas: situación, información a recordar, coste para el usuario, oportunidad de reconocimiento, propuesta y prioridad.
+3. Recomendaciones agrupadas por patrón: contexto visible, sugerencias, historial, defaults, selección, ejemplos, estados y feedback.
+4. Mejoras de mayor impacto y cambios opcionales.
+5. Riesgos, información faltante y supuestos.
+
+Reglas:
+
+- No muestres toda la información disponible por defecto: haz visible la que el usuario necesita en el momento adecuado.
+- No confundas reconocimiento con simple descubribilidad; una opción puede ser visible y seguir siendo difícil de interpretar.
+- No expongas datos sensibles, secretos o información privada para evitar un problema de memoria.
+- No recomiendes defaults que oculten una decisión importante o generen errores silenciosos.
+- Conserva atajos y mecanismos eficientes para usuarios expertos cuando sean compatibles con la comprensión de usuarios nuevos.
+- No inventes opciones, comandos ni estados que no estén presentes en el contexto.`,
+    language: "es",
+    module: "software-development",
+    category: "frontend-and-experience",
+    subcategories: ["interface-usability-review"],
+    tags: ["analysis", "checklist", "template"],
+    useCases: [
+      "Revisar flujos con formularios, filtros o configuraciones complejas",
+      "Detectar dependencias de memoria entre pantallas",
+      "Diseñar ayudas contextuales sin llenar la interfaz de información",
+    ],
+    notes:
+      "Incluye los pasos anteriores y posteriores cuando el problema dependa del contexto; con una sola pantalla pueden perderse las demandas de memoria del flujo.",
+    createdAt: "2026-08-15",
+    updatedAt: "2026-08-15",
+  },
+
+];

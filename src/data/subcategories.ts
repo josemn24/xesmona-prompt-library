@@ -26,6 +26,11 @@ export const subcategories: Subcategory[] = [
   { id: "rendering-strategies", label: "Estrategias de renderizado", category: "frontend-and-experience" },
   { id: "frontend-state", label: "Estado frontend", category: "frontend-and-experience" },
   { id: "frontend-debugging", label: "Depuración frontend", category: "frontend-and-experience" },
+  {
+    id: "interface-usability-review",
+    label: "Revisión de interfaces y usabilidad",
+    category: "frontend-and-experience",
+  },
 
   // Desarrollo de software: backend y APIs
   { id: "rest-api-design", label: "Diseño de API REST", category: "backend-and-apis" },

@@ -69,7 +69,7 @@ describe("integración final de la arquitectura", () => {
     expect(getPromptsForSubcategory("architecture-decisions")).toHaveLength(4);
     expect(getPromptsForSubcategory("version-control-and-collaboration")).toHaveLength(1);
     expect(getPromptsForSubcategory("testing")).toHaveLength(1);
-    expect(getPromptsForSubcategory("onboarding-and-conventions")).toHaveLength(3);
+    expect(getPromptsForSubcategory("onboarding-and-conventions")).toHaveLength(4);
     expect(isNavigableSubcategory("database")).toBe(true);
     expect(isNavigableSubcategory("version-control-and-collaboration")).toBe(false);
     expect(isNavigableSubcategory("testing")).toBe(true);
@@ -85,7 +85,7 @@ describe("integración final de la arquitectura", () => {
     );
     const tagIds = new Set(tags.map((tag) => tag.id));
 
-    expect(allPrompts).toHaveLength(88);
+    expect(allPrompts).toHaveLength(95);
     for (const prompt of allPrompts) {
       const category = categoryById.get(prompt.category);
       expect(moduleIds.has(prompt.module)).toBe(true);

@@ -15,8 +15,8 @@ content is static TypeScript data in `src/data/`, fully statically rendered.
   Spanish or English (`language: "es" | "en"` per prompt).
 - Taxonomy: Module → Category → Subcategory, plus cross-cutting Tags. Ids are
   stable URL-safe English `kebab-case`; `label` holds the Spanish display name.
-  A prompt has exactly one module, 1+ categories of that module, optional
-  subcategories of its categories, and 0+ tags.
+  A prompt has exactly one module and exactly one category in that module.
+  It can have optional subcategories from that category and zero or more tags.
 - After changing anything in `src/data/`, run `npm run test` (Zod validation +
   cross-reference checks) — invalid data also fails `npm run build`, because
   `app/layout.tsx` calls `validateLibrary()`.
